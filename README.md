@@ -7,18 +7,22 @@ A role-by-role guide to the manufacturing flow on the staging server (`https://s
 ## The whole flow, one lane per role
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph S["Sales Manager (R04, qa_sales)"]
+    direction LR
     S1["Sales Order<br/><b>Save</b>"] --> S2["Manufacturing Shortages<br/><b>Create Manufacturing Demand</b>"]
   end
   subgraph P["Production User (R11, qa_production)"]
+    direction LR
     P1["Demand<br/><b>Confirm</b>"] --> P2["Batch Plan<br/><b>Plan</b>"] --> P3["Semi product<br/><b>Create Semi Product MO</b>, produce"] --> P4["Batch Plan<br/><b>Generate Manufacturing Orders</b>"] --> P5["Manufacturing Order<br/><b>Produce All</b>"] --> P6["Packaging<br/><b>Complete</b>"] --> P7["Send to Central Store<br/><b>Send for Approval</b>"]
   end
   subgraph M["Factory Manager (R12, qa_manager)"]
+    direction LR
     M1["Recipe<br/><b>Approve Recipe</b> (if pending)"]
     M2["FG Transfer<br/><b>Approve & Complete Transfer</b>"] --> M3["<b>Print Challan</b> / <b>Print Gate Pass</b>"]
   end
   subgraph Q["QC Inspector (R13, qa_qc)"]
+    direction LR
     Q1["QC Inspection<br/><b>Confirm Decision</b>"]
   end
   S2 --> P1
